@@ -212,6 +212,8 @@ def build_edit_plan(target_duration, clips, music_path=None, beats=None,
     """
     if not clips:
         raise ValueError("at least one clip is required")
+    if target_duration <= 0:
+        raise ValueError("target_duration must be positive")
     if music_path and beats is None:
         detected = detect_beats(music_path)
         beats, bpm = detected["beats"], detected["bpm"]
@@ -223,6 +225,13 @@ def build_edit_plan(target_duration, clips, music_path=None, beats=None,
         start_in = float(c.get("in", 0.0))
         norm.append({"source": c["source"], "label": c.get("label"),
                      "in": start_in, "available": max(dur - start_in, 0.0)})
+
+    total_available = sum(c["available"] for c in norm)
+    if total_available + 1e-6 < target_duration:
+        raise ValueError(
+            f"clips provide {total_available:.2f}s of material, "
+            f"less than the {float(target_duration):.2f}s target; "
+            "add clips or shorten the target")
 
     # even split with redistribution when a clip is too short for its slot
     slots = [None] * len(norm)

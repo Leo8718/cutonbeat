@@ -158,13 +158,24 @@ Planning and rendering stay separate so shot *selection* (a human, or a
 multimodal model) can sit above the planner, and richer renderers can
 sit below the plan, without either side re-deciding the edit.
 
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Planner tests need no media files and no FFmpeg — clips carry explicit
+durations. See [CHANGELOG.md](CHANGELOG.md) for release notes and
+[CONTRIBUTING.md](CONTRIBUTING.md) to get involved.
+
 ## Roadmap
 
 - [ ] Shot scoring: rank candidate in/out points by motion and sharpness
 - [ ] Loudness normalisation (LUFS) for the music bed
 - [ ] Title-card slots in the plan schema
 - [ ] Remotion template renderer consuming the same plan JSON
-- [ ] Tests with synthetic media fixtures
+- [x] Planner unit tests (`tests/`, standard library only)
+- [ ] Tests with synthetic media fixtures for the renderer
 
 ## License
 
