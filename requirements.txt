@@ -1,0 +1,6 @@
+# Core: numpy powers the built-in beat-detection fallback.
+numpy>=1.24
+
+# Optional, install only what you need:
+# librosa>=0.10        # higher-quality beat tracking (planner prefers it when present)
+# faster-whisper>=1.0  # speech transcription with word timestamps
